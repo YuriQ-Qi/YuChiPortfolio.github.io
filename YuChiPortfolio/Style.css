@@ -1,0 +1,1650 @@
+/* Ensure the body spans the full viewport size and acts as the boundary */
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* Take note of the height here */
+    min-height: 100vh;
+    overflow-x: hidden; /* Prevents unwanted horizontal scrollbars */
+    background: #111;
+    color: white;
+
+    /* This is for the background image */
+    background-image: url('Images/high-tech border2.png');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+
+    position: relative; 
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.FlexContainer {
+    position: relative; /* Establishes a positioning context for the moving image */
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.FlexItem {
+    /* flex: 1 1 auto; Allows items to grow and shrink as needed */
+    box-sizing: border-box; /* Ensures padding and borders are included in the width/height */
+}
+
+.HeaderContainer {
+    /* flex: 1 1 auto; Allows the header to grow and shrink as needed */
+    flex: 2;
+    /* border: 5px solid yellow; */
+
+    display: flex;
+}
+
+.HeaderNavBar {
+    position: fixed; /* Allows the nav bar to be positioned relative to the header */
+    top: 1vh; /* Positions the nav bar 1% from the top of the viewport */
+    left: 73vw;
+    right: 3vw;
+    height: 10vh;
+    width: 22.3vw;
+    z-index: 4; /* Ensures the nav bar is above other content */
+
+    transform: skewX(-30deg);
+}
+
+.NavBarBorder {
+    position: absolute; /* Ensures the border is positioned relative to the nav bar */
+    top: 1vh; /* Positions the border 1% from the top of the viewport */
+    left: 0.5vw; /* Positions the border 1% from the left of the viewport */
+    width: 100%;
+    height: 100%;
+    border: 3px solid white; /* Adds a white border around the nav bar */
+    border-radius: 5px; /* Rounds the corners of the border */
+    box-shadow: 2px 3px 15px 3px white; /* Adds a glowing effect to the border */
+    box-sizing: border-box; /* Ensures the border is included in the width/height */
+    background-color: rgba(255, 245, 245, 0.45); /* Semi-transparent background for better visibility */
+    
+    backdrop-filter: blur(12px) saturate(100%);
+    -webkit-backdrop-filter: blur(12px) saturate(100%);
+    z-index: -1; /* Places the border behind the nav bar content */
+}
+
+.NavBarBackgroundImage {
+    position: absolute; /* Ensures the image is positioned relative to the nav bar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* object-fit: cover; Ensures the image covers the entire nav bar area */
+    /* background-color: white;  This would only work for transparent areas of the image*/
+    z-index: -1; /* Places the image behind the nav bar content */
+}
+
+.NavBarButtonBackgroundImage {
+    position: absolute; /* Ensures the image is positioned relative to the nav bar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures the image covers the entire nav bar area */
+    z-index: -1; /* Places the image behind the nav bar content */
+}
+
+.HeaderNavBar ul {
+    list-style-type: none; /* Removes default list styling */
+    margin: 0;
+    padding: 0;
+    
+    display: flex; /* Aligns the list items in a row */
+    /* justify-content: space-around; Evenly distributes the items */
+    align-items: center; /* Vertically centers the items */
+    height: 100%; /* Ensures the ul takes up the full height of the nav bar */
+    width: 90%; /* Ensures the ul takes up the full width of the nav bar */
+}
+
+.HeaderNavBar li {
+    flex: 0 0 4.5vw; /* Each list item takes up equal space */
+    height: 98%; /* Ensures the list items take up the full height of the nav bar */
+    /* border: 2px solid white; Adds a border around each list item */
+    
+    display: flex; /* Allows for flexible alignment of content within the list items */
+}
+
+/* Ensure images fit nicely inside the list items without overflowing */
+.HeaderNavBarButton img {
+    width: 70%;
+    height: 90%;
+    object-fit: contain;         /* Scales the image nicely without stretching */
+    
+    transform: skewX(30deg); /* Counteracts the skew of the button container */
+}
+
+.HeaderNavBarButton {
+    box-sizing: border-box;
+    border-radius: 5px; /* Rounds the corners of the button */
+    cursor: pointer; /* Changes the cursor to a pointer on hover */
+    color: white; /* Sets the text color to white */
+    border: 4px solid yellow; /* Adds a yellow border around the button */
+    box-shadow: 0 0 10px 2px yellow; /* Adds a glowing effect to the button */
+    align-self: center; /* Vertically centers the content */
+    height: 100%; /* Ensures the button takes up the full height of the list item */
+    text-align: center; /* Centers the text horizontally */
+    /* background-color: fuchsia;  */
+    background-color: rgb(255, 0, 255, 0.35);
+
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+
+    /* Slant the container into a parallelogram shape */
+    /* transform: skewX(-30deg); */
+}
+
+.HeaderPageTitle {
+    position:relative;
+    padding-top: 16vh;
+    /* border: 5px solid green; */
+
+    flex: 100%;
+}
+
+.MainContentContainer {
+    /* flex: 1 1 auto; Allows the main content to grow and shrink as needed */
+    flex: 1.4;
+    position: relative;
+    /* border: 5px solid red; */
+    width: 100%;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.MainContentBackgroundImage {
+    position: absolute;
+    object-fit: contain;
+    width: 97%;
+    padding-left: 1vw;
+    z-index: -1;
+
+    /* Take note!! If the overflow: hidden is not working, and it has position absolute, it will ignore the parent container,
+    and will not set the parent container in reference to know where the overflow is and what to let it stay hidden. Parent
+    container must have position property either set to relative, absolute, fixed for the overflow: hidden property in the
+    child element's class to work. */
+    overflow: hidden;   
+}
+
+.HeaderPageTitleBackgroundImage {
+    position: absolute;
+    object-fit: cover;
+    /* padding-top: 0.01vh; */
+    top: 0;
+    padding-left: 1vw;
+    width: 98%;
+    height: 100%;
+    z-index: -2;
+
+    /* Take note!! If the overflow: hidden is not working, and it has position absolute, it will ignore the parent container,
+    and will not set the parent container in reference to know where the overflow is and what to let it stay hidden. Parent
+    container must have position property either set to relative, absolute, fixed for the overflow: hidden property in the
+    child element's class to work. */
+    overflow: hidden;
+}
+
+.HeaderPageTitleBackgroundTint {
+    position: absolute;
+    inset: 0; /* same as top: 0; right: 0; bottom: 0; left: 0; */
+    width: 100%;
+    height: 100%;
+    background-color: rgba(1, 19, 57, 0.5);
+    /* Combines a base tint with a radial vignette */
+    z-index: -1; /* sits above the -2 image; set border to 0 or 1 to sit above the tint */
+}
+
+.HeaderPageTitleBackgroundImageBorder {
+    position: absolute;
+    object-fit: contain;
+    /* padding-top: 0.01vh; */
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.25) 40%,
+        rgba(0, 0, 0, 0.85) 100%
+    );
+
+    /* Take note!! If the overflow: hidden is not working, and it has position absolute, it will ignore the parent container,
+    and will not set the parent container in reference to know where the overflow is and what to let it stay hidden. Parent
+    container must have position property either set to relative, absolute, fixed for the overflow: hidden property in the
+    child element's class to work. */
+    overflow: hidden;
+}
+
+.HomePageBriefIntroCardBorder {
+    flex: 0 0 25vh;
+    min-height: 190px;
+    width: 40%;
+    align-self: center; /* Centers the card horizontally within the container */
+    border: 3px solid white;
+    border-radius: 8px;
+    box-shadow: 0 0 15px 3px white;
+}
+
+.HomePageBriefIntroCard {
+    font-family: 'LubriFont', sans-serif;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+    height: 25vh;
+    min-height: 185px;
+
+    /* This is for the glassy looks effect */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px), saturate(180%);
+    -webkit-backdrop-filter:brightness(12px), blur(12px), saturate(180%);
+}
+
+.HomePageBriefIntroCard h3 {
+    text-align: center;
+    font-size: 21px;
+}
+
+.HomePageBriefIntroCard p {
+    font-size: 18px;
+    padding: 5px;
+}
+
+.HomePageButtonsSection {
+    flex: 1;
+    position: relative;
+    /* border: 5px solid blue; */
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    align-content: center;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.HomePageButtonsSection header {
+    flex: 0 0 2vh;
+    font-family: 'Lubrifont', sans-serif;
+    font-size: 1.5rem;
+    /* border: 3px solid paleturquoise; */
+}
+
+.HomePageButtonsSection a, .HomePageButtonsSection header {
+    --glowing-text-color: aqua;
+}
+
+.HomePageButtonsSection ul {
+    flex: 2;
+    list-style-type: none;
+    /* border: 3px solid peru; */
+    padding-right: 2vw;
+    margin: 0;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 2vw;
+}
+
+.HomePageButtonsSection li {
+    flex: 0 0 18vw;
+    height: 10vh;       /* Matches navbar height */
+    min-height: 60px;   /* Fallback minimum height */
+    min-width: 150px;
+    position: relative;   
+}
+
+.HomePageButtonsSection li a {
+    /* flex: 100%;
+    text-align: center; */
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+
+    box-sizing: border-box;
+    /* border: 3px solid white; */
+    border-radius: 30px;
+    background-color: rgb(182, 45, 185);
+    /* box-shadow: 0 0 8px 8px rgba(0, 0, 0, 0.5); Edited, do not use!*/
+    /* box-shadow: 0 0 25px 6px white; */
+
+    font-family: 'CyberpunkFont', sans-serif;
+    text-decoration: none;
+    font-size: 1.8vw;
+}
+
+/* Create custom property in css and its needed cuz CSS variables aren't animatable */
+@property --angle {
+    /* To be able to access the degree property */
+    syntax: '<angle>'; 
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.HomePageButtonsSection li::after, .HomePageButtonsSection li::before,
+.ProjectDetailsContainer::after, .ProjectDetailsContainer::before,
+.ContactsCard::after, .ContactsCard::before {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    /* What conic-gradient does is just it's a gradient of the spedified colors in the parameter
+    and it blends in a clockwise direction. To make the sharp line at the conjoined end disappear,
+    put the color stated in the first parameter into the last parameter. */
+    /* --angle is CSS variable for animation of the border gradient rotating */
+    background-image: conic-gradient(from var(--angle), aqua, rgba(255, 175, 216, 0.8), aqua, rgba(255, 175, 216, 0.8), aqua, rgba(255, 175, 216, 0.8), aqua);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    border-radius: 30px;
+
+    /* To control the thickness of this custom border */
+    padding: 3px;
+    animation: borderGradientRotationAnim 3s linear infinite;
+}
+
+.HomePageButtonsSection li::before,
+.ProjectDetailsContainer::before,
+.ContactsCard::before {
+    filter: blur(1rem);
+}
+
+.MusicCreditsBorder {
+    position: fixed;
+    top: 94vh;
+    left: 80.5vw;
+    width: 18vw;
+    height: 2.5vw;
+    border: 3px solid white;
+    border-radius: 5px; /* Rounds the corners of the border */
+    box-shadow: 2px 3px 15px 3px white; /* Adds a glowing effect to the border */
+    box-sizing: border-box; /* Ensures the border is included in the width/height */
+    z-index: 2;
+
+    backdrop-filter: blur(12px) saturate(100%);
+    -webkit-backdrop-filter: blur(12px) saturate(100%);
+
+    transform: skewX(-30deg);
+}
+
+.MusicCreditsContainer {
+    position: fixed;
+    top: 94vh;
+    left: 81vw;
+    width: 17.5vw;
+    height: 2.5vw;
+    padding-left: 0.3vw;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: row;
+    gap: 0.6vw;
+}
+
+/* Normal state: Spining */
+#music-btn, #music-btn-work, #music-btn-contacts, #music-btn-aboutme {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Paused state: Stops spinning completely */
+.MusicIconImageBackground.paused {
+    animation-play-state: paused;
+}
+
+/* Constrain the music icon image to fit inside the button */
+#music-btn img, #music-btn-work img, #music-btn-contacts img, #music-btn-aboutme img{
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+
+.MusicIconImageBackground {
+    flex: 0.2;
+    height: 80%;
+    background-color: aqua;
+    border-radius: 50px;
+    box-shadow: 0 0 6px 3px aqua ;
+    align-self: center;
+
+    animation: fullCircleRotationAnim 2s linear infinite;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.MusicNameText {
+    flex: 2;
+    align-self: center;
+    --glowing-text-color: aqua;
+    font-family: 'LubriFont', sans-serif;
+    font-size: 0.95vw;
+}
+
+/* Animations */
+/* Style the moving image */
+.MoveAroundBorderAnim {
+    font-family: 'GlitchFont', sans-serif;
+    --glowing-text-color: #00ff00; 
+    position: fixed; /* Keeps it locked to the viewport */
+    font-size: 3rem; /* Size of the image/emoji */
+    z-index: 1;   /* Keeps it on top of other content */
+    
+    /* 1. Define the path around the screen edges using inset() */
+    /* inset(top right bottom left) matches the screen dimensions */
+    /* By default, if never decalre round keyword in inset property last argument, it will be a sharp 90 deg angle turn */
+    offset-path: inset(1.5% 1% 1.5% 1% round 30px); /* Creates a rounded rectangle path */
+    
+    /* 2. Link the animation */
+    /* This is the shorthand version of the animation thing typed right below */
+    /* animation: moveAroundBorder 10s ease-in-out infinite; */
+    animation-name: moveAroundBorder;
+    animation-delay: 3s; /* 3 sec delay before starting */
+    animation-duration: 20s; /* this is the duration of the animation */
+    animation-timing-function: ease-in-out; /* Ensures constant speed */
+    animation-iteration-count: infinite;
+}
+
+/* 3. Animate the distance along the specified path */
+@keyframes moveAroundBorder {
+    0% {
+        offset-distance: 0%;
+    }
+    100% {
+        offset-distance: 100%;
+    }
+}
+
+.UpDownTextAnim {
+    animation-name: upDownAnimation;
+    animation-delay: 3s;
+    animation-duration: 4s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+}
+
+@keyframes upDownAnimation {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px); /* Move up by 20px */
+    }
+    100% {
+        transform: translateY(0); /* Return to original position */
+    }
+}
+
+@keyframes borderGradientRotationAnim {
+    from {
+        --angle:0deg;
+    }
+    to {
+        --angle:360deg;
+    }
+}
+
+@keyframes fullCircleRotationAnim {
+    from {
+        transform: rotateZ(0deg);
+    }
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+/* Custom Fonts */
+@font-face {
+    font-family: 'GlitchFont';
+    src: url('Fonts/SdglitchdemoRegular-YzROj.ttf');
+}
+
+@font-face {
+    font-family: 'CyberpunkFont';
+    src: url('Fonts/Sddystopiandemo-GO7xa.otf');
+}
+
+@font-face {
+    font-family: 'LubriFont';
+    src: url('Fonts/WDXLLubrifontTC-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'RubikGlitchFont';
+    src: url('Fonts/RubikGlitch-Regular.ttf')
+}
+
+.PageTitleText {
+    font-family: 'CyberpunkFont', sans-serif;
+    font-size: 100px;
+    text-align: center;
+    /* color: #ff00ff; Neon pink for a cyberpunk feel */
+    /* text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff, 0 0 20px #ff00ff; Glowing effect */
+    color: white;
+    text-shadow: orange 0px 0px 5px, orangered 0px 0px 10px, red 0px 0px 20px; /* Glowing effect */
+}
+
+@property --glowing-text-color {
+    /* Can also sort of use this like a css variable but stricter and can do more stuff */
+    /* This makes sure to only access 'argument' that is color or rgba() */
+    syntax: "<color>";  
+    inherits: true;
+    initial-value: white;
+}
+
+@property --second-glowing-text-color {
+    /* Can also sort of use this like a css variable but stricter and can do more stuff */
+    /* This makes sure to only access 'argument' that is color or rgba() */
+    syntax: "<color>";  
+    inherits: false;
+    initial-value: grey;
+}
+
+.glowing-text {
+    /* color: #00ff00; Neon green for a cyberpunk feel */
+    color: var(--glowing-text-color); /* applies the color effect*/
+    text-shadow: 0 0 5px var(--glowing-text-color), 0 0 10px var(--glowing-text-color), 0 0 20px var(--glowing-text-color); /* Glowing effect */
+}
+
+.special-glowing-text {
+    color: var(--second-glowing-text-color); /* applies the color effect*/
+    text-shadow: 0 0 5px var(--glowing-text-color), 0 0 10px var(--second-glowing-text-color), 0 0 20px var(--glowing-text-color); /* Glowing effect */
+}
+
+/* These are the stuff used in the My Works page */
+
+.HeaderPageTitleBackgroundImageBorder_MyWorks {
+    position: absolute;
+    object-fit: cover;
+    /* padding-top: 0.01vh; */
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.25) 40%,
+        rgba(0, 0, 0, 0.85) 100%
+    );
+
+    /* Take note!! If the overflow: hidden is not working, and it has position absolute, it will ignore the parent container,
+    and will not set the parent container in reference to know where the overflow is and what to let it stay hidden. Parent
+    container must have position property either set to relative, absolute, fixed for the overflow: hidden property in the
+    child element's class to work. */
+    overflow: hidden;
+}
+
+.MyWorksMainContentContainer {
+    flex: 1.4;
+    /* border: 5px solid blue; */
+    position: relative;
+    width: 97.5%;
+    align-self: center;
+    /* This was originally for the image to be put at the back, but this page I am not sure whether need
+    to put an images behind though... */
+    /* overflow: hidden; */     
+    background-image: url(Images/TechDotsBG.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1vw;
+}
+
+.MainContentBackgroundImageWork {
+    position: absolute;
+    object-fit: contain;
+    width: 97%;
+    height: 100vh;
+    padding-left: 1vw;
+    z-index: -1;
+    align-self: center;
+
+    /* Take note!! If the overflow: hidden is not working, and it has position absolute, it will ignore the parent container,
+    and will not set the parent container in reference to know where the overflow is and what to let it stay hidden. Parent
+    container must have position property either set to relative, absolute, fixed for the overflow: hidden property in the
+    child element's class to work. */
+    overflow-x: hidden;   
+}
+
+.ProjectSelectionContainer {
+    position: relative;
+    flex: 1;
+    height: 50vh;
+    min-height: 400px;
+    /* border: 5px solid greenyellow; */
+    gap: 1vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.ProjectSelectionContainerHeader {
+    position: relative;
+    flex: 0.5;
+    width: 80%;
+    text-align: center;
+    align-self: center;
+    border: 3px solid aqua;
+    box-shadow: 0 0 10px 2px aqua; /* Adds a glowing effect to the button */
+    font-family: 'LubriFont', sans-serif;
+    font-size: 1.2vw;
+    word-spacing: 2px;
+    --glowing-text-color: aqua;
+
+    transform: skew(-30deg);
+
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+.ProjectSelection2DContainer, .ProjectSelection3DContainer {
+    position: relative;
+    flex: 2;
+    /* min-height: 250px; */
+    border: 5px solid rgb(216, 174, 255);
+    border-radius: 10px;
+    /* box-shadow: 0 0 5px 5px blueviolet; */
+
+    box-shadow: 0 0 10px 2px rgb(216, 174, 255); /* Adds a glowing effect to the button */
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.8vh;
+}
+
+/* .ProjectSelection3DContainer {
+    position: relative;
+    flex: 2;
+    border: 5px solid darkorange;
+
+    display: flex;
+    flex-direction: column;
+} */
+
+.ProjectCardsContainer {
+    flex: 2;
+    position: relative;
+    /* border: 5px solid yellow;
+    border-radius: 10px; */
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 0.5rem;
+}
+
+.ProjectCard {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    border: 4px solid aqua;
+    border-radius: 5px;
+    box-shadow: 0 0 2px 1px aqua; /* Adds a glowing effect to the button */
+    background: transparent;
+    background-color: darkslategrey;
+    cursor: pointer;
+    color: #00ff00;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ProjectCardHeader {
+    position: relative;
+    flex: 1;
+    --glowing-text-color: aqua;
+    font-size: 0.9vw;
+    font-family: 'LubriFont', sans-serif;
+    /* border: 5px solid yellow; */
+}
+
+.ProjectCardImage {
+    flex: 3;
+    /* width: 10vw; */
+    width: 100%;
+    position: relative;
+    border: 5px solid orchid;
+    overflow: hidden;
+
+    /* Centering the content inside */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.IndiCardImage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    /* object-fit:cover; */
+}
+
+.ProjectDetailsContainer {
+    position: relative;
+    flex: 1;
+    height: 92vh;
+    /* min-height: 650px; */
+    /* border: 5px solid hotpink; */
+    /* background-color: deepskyblue; */
+    /* background-size:cover; */
+    border-radius: 30px;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    z-index: 1; /* So the gradient border can still come out */
+}
+
+.DetailsContainerBackgroundImage {
+    position: absolute;
+    width: 98%;
+    height: 98%;
+    border-radius: 30px;
+    left: 0.5vw;
+    top: 0.5vw;
+    /* width: 50vh;
+    height: 80vh; */
+    object-fit: fill;
+}
+
+.ProjectDetailsContentCard {
+    flex: 0 0 80vh;
+    /* min-height: 600px; */
+    position: relative;
+    border: 5px solid lightseagreen;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    /* width: 97%; */
+    width: 85%;
+    border-radius: 10px;
+    align-self: center;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.ProjectDetailsCardHeader {
+    flex: 0.3;
+    text-align: center;
+    border: 3px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+}
+
+.ProjectDetailsCardImage {
+    flex: 1.5;
+    width: 99%;
+    position: relative;
+    align-self: center;
+    border: 3px solid aqua;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    overflow: hidden;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.ProjectDetailsCardDescription, .ProjectDetailsCardHistory {
+    flex: 0.7;
+    text-align: center;
+    border: 3px solid aqua;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    border-radius: 10px;
+}
+
+.ProjectSelectionContainerMainHeader, .ProjectDetailsContainerMainHeader {
+    /* flex: 1; */
+    flex: 0 0 auto; /* Stop it from aggressively taking up remaining flex space */
+    height: 7vh;    /* Now your custom smaller height will actually apply! */
+    text-align: center;
+    border: 3px solid aqua;
+    box-shadow: 0 0 10px 2px aqua; /* Adds a glowing effect to the button */
+    background-color: aqua;
+    font-family: 'CyberpunkFont', sans-serif;
+    font-size: 1.5vw;
+    --glowing-text-color: indigo;
+    --second-glowing-text-color: white;
+    z-index: 2;
+
+    width: 58%;
+    align-self: center;
+    transform: skew(-30deg);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+}
+
+.ProjectDetailsContainerMainHeader { margin-top: 1vh;}
+
+.HeaderBorderImage {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    align-self: center;
+    object-fit: cover;
+}
+
+.ContainerHeaderText { transform: skew(30deg); z-index: 2;}
+
+.templateContent {
+    font-family: 'LubriFont', sans-serif;
+    font-size: 1.2vw;
+    --glowing-text-color: violet;
+    --second-glowing-text-color: yellow;
+
+    opacity: 1;
+    transition: opacity 0.3s ease; /* Smooth transition */
+} 
+
+.templateContent.isInactive {
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Smooth transition */
+}
+
+/* @property --change-details-card-image {
+    syntax: "<img>";
+    inherits: false;
+    initial-value: ;
+} */
+
+.DetailCardImage {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+}
+
+.OverlayLayerImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Centering the content inside */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+
+    /* Initial State (Hidden) */
+    opacity: 0;
+    pointer-events: none; /* Prevents clicks when invisible */
+    transition: opacity 0.3s ease; /* Smooth transition */
+    z-index: 3;
+}
+
+.OverlayLayerImage.isActive {
+    opacity: 1;
+    transition: opacity 0.3s ease; /* Smooth transition */
+}
+
+.OverlayLayerHeader {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 13%;
+
+    /* background-color: blue; */
+
+    /* Centering the content inside */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+
+    /* Initial State (Hidden) */
+    opacity: 0;
+    transition: opacity 0.3s ease; /* Smooth transition */
+    z-index: 3;
+}
+
+.OverlayLayerHeader.isActive {
+    opacity: 1;
+    transition: opacity 0.3s ease; /* Smooth transition */
+}
+
+.OverlayLayerDescription {
+    position: absolute;
+    top: 57.4vh;
+    left: 0;
+    width: 100%;
+    height: 28.2%;
+    overflow-y: scroll;
+    
+    /* background-color: darkblue; */
+
+    /* Centering the content inside */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+
+    /* Initial State (Hidden) */
+    opacity: 0;
+    pointer-events: none; /* Prevents clicks when invisible */
+    transition: opacity 0.3s ease; /* Smooth transition */
+    z-index: 3;
+}
+
+.OverlayLayerDescription.isActive {
+    opacity: 1;
+    pointer-events: auto; /* To enable back clicking and scrolling */
+    transition: opacity 0.3s ease; /* Smooth transition */
+}
+
+.OverlayLayerDescription p {
+    width: 82%;
+    --glowing-text-color: aqua;
+    font-family: 'LubriFont', sans-serif;
+}
+
+.OverlayLayerDescription h3 {
+    width: 82%;
+    --glowing-text-color: greenyellow;
+    font-family: 'LubriFont', sans-serif;
+    font-size: 1.5vw;
+    text-decoration: underline;
+    letter-spacing: 2px;
+}
+
+.OverlayLayerHeader h3 {
+    width: 82%;
+    --second-glowing-text-color: white;
+    --glowing-text-color: hotpink;
+    font-family: 'LubriFont', sans-serif;
+    font-size: 2.5vw;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.OverlayButton {
+    position: relative;
+    bottom: 0;
+    align-content: center;
+    /* left: 50%; */
+    /* transform: translateX(-50%); */
+    width: 40%;
+    height: 30%;
+    background-color: rgb(67, 67, 201);
+    border-radius: 10px;
+    border: 2px solid aqua;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    transition: background-color 0.3s ease;
+    font-family: 'CyberpunkFont', sans-serif;
+    font-size: 1vw;
+    --glowing-text-color: #00ff00;
+    --second-glowing-text-color: white;
+
+    cursor: pointer;
+
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.OverlayButton:hover {
+    background-color: rgb(214, 76, 198);
+    transition: background-color 0.3s ease;
+    box-shadow: 0 0 15px 3px lightblue; /* Adds a glowing effect to the button */
+}
+
+.OverlayButton a {
+    text-decoration: none;
+}
+
+.OverlayButtonText {
+    position: relative;
+    justify-self: center;
+    --glowing-text-color: aqua;
+    font-family: 'LubriFont', sans-serif;
+}
+
+/* This is the CSS for the Contacts page */
+.ContactsHeaderContainer {
+    /* flex: 1 1 auto; Allows the header to grow and shrink as needed */
+    flex: 1;
+    /* border: 5px solid yellow; */
+
+    display: flex;
+}
+
+.ContactsMainContentContainer {
+    flex: 2;
+    position: relative;
+    /* border: 5px solid #00ff00; */
+
+    /* background-image: url(Images/TechDotsBG.jpg);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover; */
+
+    display: flex;
+    flex-direction: column;
+    /* align-content: center; */
+    justify-content: center;
+}
+
+.ContactsMainBackgroundImage {
+    position: absolute;
+    align-self: center;
+    width: 97.5%;
+    height: 100%;
+    z-index: -1;
+    object-fit: cover;
+}
+
+.ContactsCard {
+    position: relative;
+    /* flex: 1; */
+    width: 45%;
+    height: 50vh;
+    /* border: 5px solid aqua; */
+    border-radius: 30px;
+    align-self: center;
+
+    /* Do not put overflow hidden here! Else won't have glow on the color gradient rotation border */
+    /* overflow: hidden; */
+
+    display:flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+}
+
+.ContactsCardContent {
+    position: relative;
+    width: 97.5%;
+    height: 96%;
+    align-self: center;
+    /* border: 5px solid violet; */
+    border-radius: 30px;
+    background-color: grey;
+    font-family: 'LubriFont', sans-serif;
+
+    display:flex;
+    flex-direction: column;
+    align-content: center;
+    gap: 1vh;
+}
+
+.ContactsCardBackground {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
+    z-index: 1;
+}
+
+.InputSection {
+    flex: 2;
+    padding-top: 0.5vh;
+    /* border: 5px solid blue; */
+    display:flex;
+    flex-direction: column;
+    align-content: center;
+    gap: 1vh;
+    z-index: 2;
+}
+
+.SubmissionSection {
+    flex: 0.3;
+    /* border: 5px solid red; */
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+
+    z-index: 2;
+}
+
+.InputFormSection {
+    flex: 1;
+    width: 80%;
+    /* border: 5px solid violet; */
+    align-self: center;
+    gap: 0.5vh;
+
+    display:flex;
+    flex-direction: column;
+}
+
+.FormSectionHeader {
+    position: relative;
+    flex: 0.5;
+    width: 35%;
+    margin-left: 3vw;
+    border: 3px solid palegoldenrod;
+    border: 3px solid #00ff00;
+    box-shadow: 0 0 5px 2px greenyellow; /* Adds a glowing effect to the button */
+    --glowing-text-color: #00ff00;
+    text-align: center;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    transform:skew(-30deg);
+}
+
+.FormsSectionHeaderBackground {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.FormSectionHeader label {
+    display: inline-block; /* Crucial: allows transforms to apply properly to text elements */
+    transform: skew(30deg);   
+}
+
+.InputFormSection input {
+    flex: 1;
+    width: 50%;
+    align-self: center;
+    /* margin-left: 6vw; */
+    border: 3px solid aqua;
+    border-radius: 5px;
+    box-shadow: 0 0 5px 2px lightblue; /* Adds a glowing effect to the button */
+}
+
+.MessageFormSection {
+    flex: 2;
+    width: 80%;
+    /* border: 5px solid violet; */
+    align-self: center;
+    gap: 0.5vh;
+
+    display:flex;
+    flex-direction: column;
+}
+
+.MessageFormSection textarea {
+    flex: 2;
+    width: 50%;
+    align-self: center;
+    /* margin-left: 6vw; */
+    border: 3px solid aqua;
+    border-radius: 5px;
+    box-shadow: 0 0 5px 2px lightblue; /* Adds a glowing effect to the button */
+}
+
+.InputFormSection input:focus, .MessageFormSection textarea:focus {
+    border: 3px solid yellow;
+}
+
+.SubmissionSection button {
+    position: relative;
+    align-self: center;
+    width: 25%;
+    height: 70%;
+    background-color: darkblue;
+    border-radius: 10px;
+    border: 2px solid aqua;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    font-family: 'CyberpunkFont', sans-serif;
+    font-size: 1.3vw;
+    --glowing-text-color: #00ff00;
+    --second-glowing-text-color: white;
+
+    cursor: pointer;
+}
+
+.AboutMainContentContainer {
+    flex: 2;
+    position: relative;
+    /* border: 5px solid green; */
+
+    display: flex;
+    flex-direction: row;
+}
+
+.AboutMeMainContentBackgroundImage {
+    position: absolute;
+    width: 97%;
+    height: 100%;
+    padding-left: 1vw;
+    object-fit: cover;
+}
+
+.AboutMeProfessionalSection {
+    position: relative;
+    flex: 2;
+    /* border: 5px solid red; */
+    gap: 10vh;
+
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+.AboutMeProfessionalSectionTechnicalSkills {
+    position: relative;
+    flex: 0 0 auto;
+    height: 30vh;
+    border: 5px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    width: 90%;
+    align-self: center;
+    overflow-x: hidden;
+    overflow-y: scroll;
+
+    /* background-image: url('Images/futuristic_border.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size:contain; */
+
+    /* Add your background image properties right here */
+    background-image: url('Images/VertTechBorder.JPG');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+/* .TechnicalSkillsBackgroundImage {
+    position: absolute;
+    width: 100%;
+    height: 80vh;
+    align-self: center;
+    object-fit: cover;
+} */
+
+.AboutMeProfessionalSectionTechnicalSkills header {
+    flex: 1.5;
+    font-family: 'CyberpunkFont', sans-serif;
+    color: aqua;
+    text-align: center;
+    z-index: 2;
+
+    border: 3px solid aqua;
+    border-radius: 10px;
+}
+
+.AboutMeProfessionalSectionTechnicalSkills section {
+    position: relative;
+    flex: 0.8;
+    /* border: 3px solid #00ff00; */
+
+    display: flex;
+    flex-direction: row;
+    padding-left: 3vw;
+}
+
+.AboutMeProfessionalSectionTechnicalSkills p { 
+    flex: 0.2; 
+    font-family: 'LubriFont', sans-serif;
+    color: aqua;
+}
+
+.TextSizeReduction {
+    font-size: 0.8vw;
+}
+
+@property --fill-progress {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+@keyframes FillBarAnim {
+    from {
+        width: 0%;
+    }
+    to {
+        width: var(--fill-progress);
+    }
+}
+
+.TechnicalSkillsBarBackground {
+    position: relative;
+    /* This is the unfilled version of the bar */
+    flex: 1;
+    margin-right: 3vw;
+    height: 25%;
+
+    align-self: center;
+    border: 1px solid indigo;
+    background-color: grey;
+    border-radius: 20px;
+}
+
+.TechnicalSkillsBarFill {
+    position: absolute;
+    /* fill-progress to replace the width since every section has its own different values */
+    /* --fill-progress: 60%; */
+    height: 100%;
+
+    background-color: aqua;
+    border-radius: 20px;
+    /* object-fit: cover; */
+
+    /* forwards is needed for the animation to stop once it reaches its destination */
+    animation: FillBarAnim 2s ease-in-out 2s 1 forwards;
+}
+
+#cs_progress { --fill-progress: 85%; }
+#cpp_progress { --fill-progress: 80%; }
+#java_progress { --fill-progress: 70%; }
+#html_progress { --fill-progress: 95%; }
+#css_progress { --fill-progress: 90%; }
+#javascript_progress { --fill-progress: 85%; }
+#sql_progress { --fill-progress: 70%; }
+#lua_progress { --fill-progress: 60%; }
+#scratch_progress { --fill-progress: 70%; }
+#ue_progress { --fill-progress: 75% }
+
+.AboutMeProfessionalSectionStrength {
+    flex: 0 0 auto;
+    position: relative;
+    height: 55vh;
+    width: 90%;
+    align-self: center;
+    border: 5px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+
+    /* overflow: hidden; */
+
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+.AboutMeProfessionalSectionStrengthHeader {
+    flex: 0.5;
+    position: relative;
+    font-family: 'CyberpunkFont', sans-serif;
+    color: aqua;
+    text-align: center;
+
+    border: 3px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.AboutMeProfessionalSectionStrengthHeader h3 { z-index: 2}
+
+.AboutMeProfessionalSectionStrengthHeader img {z-index: 1;  border-radius: 10px;}
+
+.StrengthContentCardContainer {
+    flex: 2;
+    position: relative;
+    /* border: 5px solid indigo; */
+    width: 95%;
+    align-self: center;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 0.8vw;
+}
+
+.StrengthContentCard {
+    flex: 1;
+    margin-top: 0.5vw;
+    margin-bottom: 0.5vw;
+    position: relative;
+    border: 3px solid #00ff00;
+    box-shadow: 0 0 10px 2px #00ff00; /* Adds a glowing effect to the button */
+
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+.StrengthContentCardHeader {
+    flex: 0.5;
+    position: relative;
+    border: 3px solid yellowgreen;
+    box-shadow: 0 0 3px 2px yellowgreen; /* Adds a glowing effect to the button */
+    font-family: 'LubriFont', sans-serif;
+    color: aqua;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.StrengthContentCardImage {
+    flex: 1;
+    position: relative;
+    background-color: lightgreen;
+    border: 3px solid green;
+    box-shadow: 0 0 5px 2px green; /* Adds a glowing effect to the button */
+    overflow: hidden; /* Keeps any accidental spillover hidden */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Make sure the image strictly fits inside its container box */
+.StrengthContentCardImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.AboutMePersonalSection {
+    flex: 3;
+    position: relative;
+    /* border: 5px solid peru; */
+
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    gap: 1vh;
+}
+
+.TopSection {
+    flex: 0.4;
+    position: relative;
+    /* margin-right: 2vw; */
+    /* overflow: hidden; */
+    width: 96%;
+    align-self: center;
+    
+    display: flex;
+    flex-direction: row;
+}
+
+.ProfilePicImage {
+    /* flex: 0.5; */
+    flex: 0.3;
+    width: 17%;
+    height: 96.5%;
+    justify-self: flex-end;
+    /* margin-right: 2vw; */
+    overflow: hidden;
+
+    border: 5px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    object-fit: contain;
+}
+
+.AboutMeButtonsSection {
+    flex: 1;
+    /* border: 5px solid salmon; */
+    align-items: flex-end;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2vh;
+    /* padding-top: 2vh;
+    padding-bottom: 2vh; */
+    padding-right: 2vw;
+}
+
+.AboutMeButtonsSection a {
+    flex: 0.3;
+    width: 30%;
+    text-align: center;
+    text-decoration: none;
+    --glowing-text-color: aqua;
+
+    border: 3px solid aqua;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    border-radius: 40px;
+    background-color: rgba(255, 194, 252, 0.5);
+
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@keyframes FillButtonColor {
+    from {
+        background-color: rgba(255, 194, 252, 0.5);
+        transform: translateY(0px);
+    }
+    to {
+        background-color: rgba(255, 194, 252, 1);
+        transform: translateY(-20px);
+    }
+}
+ 
+.AboutMeButtonsSection a:hover {
+    animation: FillButtonColor 0.5s ease-in-out 1 forwards;
+}
+
+.AboutMeButtonsSection a:visited { --glowing-text-color: aqua; }
+
+.AboutMeButtonsSection a > p{ font-family: 'LubriFont', sans-serif; }
+
+#CreditsContent {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background-color: darkblue;
+    border: 3px solid greenyellow;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px greenyellow;
+
+    overflow-x: hidden;
+    overflow-y: scroll;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease; /* Smooth transition */
+}
+
+#CreditsContent h3 { 
+    font-family: 'CyberpunkFont', sans-serif;
+    color: aqua;
+    padding-left: 2vw;
+}
+
+#CreditsContent ul {
+    padding-left: 5vw;
+    font-family: 'LubriFont', sans-serif;
+}
+
+#CreditsContent a, #CreditsContent a:visited {
+    color: aqua;
+}
+
+#CreditsContent.CreditsActive {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.3s ease; /* Smooth transition */
+}
+
+.ProfilePicImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ParagraphBox {
+    flex: 0.5;
+    width: 95%;
+    align-self: center;
+
+    border: 5px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+
+    /* backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%); */
+    
+    /* This is for the glassy looks effect */
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px), saturate(180%);
+    -webkit-backdrop-filter:brightness(12px), blur(12px), saturate(180%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ParagraphBox header {
+    flex: 1;
+    width: 40%;
+    text-align: center;
+    font-family: 'CyberpunkFont', sans-serif;
+    border: 3px solid aqua;
+    border-radius: 10px;
+    box-shadow: 0 0 10px 2px lightblue; /* Adds a glowing effect to the button */
+    --glowing-text-color: #00ff00;
+    --second-glowing-text-color: white;
+    transform: skew(-30deg);
+}
+
+.ParagraphBox h2 { transform: skew(30deg);}
+
+.ParagraphBox section {
+    flex: 1;
+    font-family: 'LubriFont', sans-serif;
+    /* border: 3px solid greenyellow; */
+    width: 90%;
+}

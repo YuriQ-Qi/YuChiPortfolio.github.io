@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <script src="Javascript.js" defer></script>
+    <title>Contacts</title>
+</head>
+<body>
+    <header class="FlexItem ContactsHeaderContainer">
+        <nav class="FlexItem HeaderNavBar">
+            <div class="NavBarBorder"></div>
+            <ul class="NavBar">
+                <li>
+                    <!-- <a href="HomePage.html" class="HeaderNavBarButton">Home</a> -->
+                    <a href="HomePage.html" target="_blank" class="HeaderNavBarButton">
+                        <img src="Images/home.png">
+                    </a>
+                </li>
+                <li>
+                    <!-- <a href="HomePage.html" class="HeaderNavBarButton">Home</a> -->
+                    <a href="Contacts.html" target="_blank" class="HeaderNavBarButton">
+                        <img src="Images/mail.png">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://hycyuriiiii.itch.io/" target="_blank" class="HeaderNavBarButton">
+                        <img src="Images/itch-io.png">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/@kokomistan9356" target="_blank" class="HeaderNavBarButton">
+                        <img src="Images/youtube.png">
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/in/huang-yu-chi-0a672b392" target="_blank" class="HeaderNavBarButton">
+                        <img src="Images/social.png">
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <div class="FlexItem HeaderPageTitle">
+            <img src="Images/TOTSOD_gameplay.png" class="HeaderPageTitleBackgroundImage">
+            <div class="HeaderPageTitleBackgroundTint"></div>
+            <img src="Images/tech_border_bg_Top.png" class="HeaderPageTitleBackgroundImageBorder_MyWorks">
+            <h1 class="PageTitleText UpDownTextAnim">
+                Contacts
+            </h1>
+        </div>
+    </header>
+    <main class="Flexitem ContactsMainContentContainer">
+        <img src="Images/TechDotsBG.jpg" class="ContactsMainBackgroundImage">
+        <section class="Flexitem ContactsCard">
+            <form action="https://api.web3forms.com/submit" method="POST" class="ContactsCardContent">
+                <img src="Images/TechCircle.jpg" class="ContactsCardBackground">
+                <section class="InputSection">
+                    <input type="hidden" name="access_key" value="15f21a3e-02f4-4ae8-8d35-51113492030d">
+                    <div class="InputFormSection">
+                        <header class="FormSectionHeader glowing-text">
+                            <img src="Images/futuristic_border.jpg" class="FormsSectionHeaderBackground">
+                            <label for="name">
+                                Name:
+                            </label>
+                        </header>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="InputFormSection">
+                        <header class="FormSectionHeader glowing-text">
+                            <img src="Images/futuristic_border.jpg" class="FormsSectionHeaderBackground">
+                            <label for="email">
+                                Email:
+                            </label>
+                        </header>
+                        <input type="email" id="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="MessageFormSection">
+                        <header class="FormSectionHeader glowing-text">
+                            <img src="Images/futuristic_border.jpg" class="FormsSectionHeaderBackground">
+                            <label for="message">
+                                Message:
+                            </label>
+                        </header>
+                        <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+                    </div>
+                </section>
+                <section class="SubmissionSection">
+                    <button class="special-glowing-text">
+                        Submit
+                    </button>
+                </section>
+            </form>
+        </section>
+
+        <!-- This is for the music credits -->
+        <div class="MusicCreditsBorder"></div>
+            <div class="MusicCreditsContainer">
+                <div class="MusicIconImageBackground">
+                    <button id="music-btn-contacts">
+                        <img src="Images/music.png">
+                    </button>
+                </div>
+                <p class="glowing-text MusicNameText">
+                    <!-- artist name: music name -->
+                    Warriyo, Laura Brehm: Mortals
+                </p>
+            </div>
+    </main>
+</body>
+</html>
